@@ -15,6 +15,12 @@
             <p>{{ request.user.email }}</p>
             <p>Account type: {{ profile.get_role_display }}</p>
             <p>Phone: {{ profile.phone|default:"Not provided" }}</p>
+            {% if has_active_membership %}
+                <p>Membership: {{ profile.membership_plan.name }}</p>
+                <p>Active until: {{ profile.membership_until|date:"d M Y" }}</p>
+            {% else %}
+                <p>Membership: No active plan</p>
+            {% endif %}
             <a class="btn-red" href="{% url 'edit_profile' %}">Edit profile</a>
         </section>
 
@@ -42,5 +48,22 @@
             <a href="{% url 'schedule' %}" style="display: inline-block; background: #e52d3a; color: white; padding: 12px 20px; font-weight: bold; text-decoration: none;">Browse the schedule</a>
         </section>
     </div>
+
+    <section class="dashboard-card dashboard-orders">
+        <p class="eyebrow">RECENT ORDERS</p>
+        <h2>Your order history</h2>
+
+        {% for order in orders %}
+            <div class="booking-row">
+                <h3>Order #{{ order.id }}</h3>
+                <p>{{ order.created_at|date:"d M Y, H:i" }} · €{{ order.total|floatformat:2 }}</p>
+                {% for line in order.items.all %}
+                    <p>{{ line.item_name }} × {{ line.quantity }}</p>
+                {% endfor %}
+            </div>
+        {% empty %}
+            <p>You haven’t placed an order yet.</p>
+        {% endfor %}
+    </section>
 </main>
 {% endblock %}

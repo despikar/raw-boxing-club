@@ -95,5 +95,14 @@ class Profile(models.Model):
     )
     phone = models.CharField(max_length=30, blank=True)
 
+    membership_plan = models.ForeignKey(
+        "CatalogItem",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="current_members",
+    )
+    membership_until = models.DateTimeField(null=True, blank=True)
+
     def __str__(self):
         return f"{self.user.username} ({self.get_role_display()})"

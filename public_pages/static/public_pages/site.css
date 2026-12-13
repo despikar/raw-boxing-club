@@ -358,3 +358,123 @@ a.dashboard-schedule-button:hover {
     background: #c91f2c;
     color: #fff;
 }
+
+.bag-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(250px, 0.8fr);
+    gap: 1.5rem;
+    align-items: start;
+    margin-top: 2rem;
+}
+
+.bag-item,
+.bag-summary,
+.bag-empty {
+    background: #141617;
+    border: 1px solid #383838;
+    padding: 1.25rem;
+}
+
+.bag-item {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.bag-image {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+}
+
+.bag-item-details h2,
+.bag-summary h2 {
+    font-size: 1.25rem;
+}
+
+.bag-item-details p:not(.eyebrow),
+.bag-summary p:not(.eyebrow) {
+    color: #bbb;
+    margin-bottom: 0.4rem;
+}
+
+.bag-price,
+.bag-total {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.bag-remove {
+    background: transparent;
+    border: 1px solid #e52d3a;
+    color: #fff;
+    padding: 0.55rem 0.8rem;
+    cursor: pointer;
+}
+
+.bag-remove:hover {
+    background: #e52d3a;
+}
+
+.bag-summary .dashboard-schedule-button {
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 700px) {
+    .bag-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .bag-item {
+        grid-template-columns: 70px minmax(0, 1fr);
+    }
+
+    .bag-image {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+.cart-action {
+    display: inline-block;
+    background: #e52d3a;
+    border: 0;
+    color: #fff;
+    padding: 0.8rem 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cart-action:hover {
+    background: #c91f2c;
+    color: #fff;
+}
+
+.bag-summary form {
+    margin: 1rem 0;
+}
+
+.bag-summary .cart-action {
+    display: block;
+    width: fit-content;
+    margin-top: 1rem;
+}
+
+.cart-toast {
+    position: fixed;
+    top: 90px;
+    right: 24px;
+    z-index: 2000;
+    background: #141617;
+    border: 1px solid #e52d3a;
+    color: #fff;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 8px 24px #0008;
+}
+
+.dashboard-orders {
+    margin-top: 1rem;
+}

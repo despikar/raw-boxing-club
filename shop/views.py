@@ -1,10 +1,14 @@
 from decimal import Decimal, InvalidOperation
-
+from django.contrib import messages
 from django.db.models import Q
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, render, redirect
+from datetime import timedelta
+from club.models import CatalogItem, Category, Profile
+from django.utils import timezone
+from django.contrib.auth.decorators import login_required
+from django.http import JsonResponse
 
-from club.models import CatalogItem, Category
-
+from .models import Order, OrderItem
 
 def catalog(request):
     items = CatalogItem.objects.filter(is_active=True).select_related(
@@ -73,3 +77,116 @@ def catalog(request):
             },
         },
     )
+
+def add_to_cart(request, item_id):
+    if request.method != "POST":
+        return redirect("catalog")
+
+    item = get_object_or_404(CatalogItem, pk=item_id, is_active=True)
+    cart_items = request.session.get("cart", {})
+    key = str(item.id)
+
+    if item.item_type == CatalogItem.ItemType.MEMBERSHIP:
+        cart_items[key] = 1
+    else:
+        cart_items[key] = cart_items.get(key, 0) + 1
+
+    request.session["cart"] = cart_items
+    if request.headers.get("x-requested-with") == "XMLHttpRequest":
+        return JsonResponse({"message": f"{item.name} added to your bag."})
+
+    messages.success(request, f"{item.name} added to your bag.")
+    return redirect("catalog")
+
+
+def cart(request):
+    saved_items = request.session.get("cart", {})
+    products = CatalogItem.objects.filter(pk__in=saved_items, is_active=True)
+
+    cart_items = []
+    total = Decimal("0.00")
+
+    for product in products:
+        quantity = int(saved_items[str(product.id)])
+        line_total = product.price * quantity
+        cart_items.append({
+            "product": product,
+            "quantity": quantity,
+            "line_total": line_total,
+        })
+        total += line_total
+
+    return render(request, "shop/cart.html", {
+        "cart_items": cart_items,
+        "total": total,
+    })
+
+
+def remove_from_cart(request, item_id):
+    if request.method == "POST":
+        cart_items = request.session.get("cart", {})
+        cart_items.pop(str(item_id), None)
+        request.session["cart"] = cart_items
+
+    return redirect("cart")
+
+
+@login_required
+def checkout(request):
+    if request.method != "POST":
+        return redirect("cart")
+
+    saved_items = request.session.get("cart", {})
+    products = list(
+        CatalogItem.objects.filter(pk__in=saved_items, is_active=True)
+    )
+
+    if not products:
+        messages.error(request, "Your bag is empty.")
+        return redirect("cart")
+
+    plans = [
+        product for product in products
+        if product.item_type == CatalogItem.ItemType.MEMBERSHIP
+    ]
+    if len(plans) > 1:
+        messages.error(request, "Choose one membership plan at a time.")
+        return redirect("cart")
+
+    order_lines = []
+    total = Decimal("0.00")
+
+    for product in products:
+        quantity = 1 if product in plans else max(
+            1, int(saved_items.get(str(product.id), 1))
+        )
+        order_lines.append((product, quantity))
+        total += product.price * quantity
+
+    order = Order.objects.create(user=request.user, total=total)
+
+    for product, quantity in order_lines:
+        OrderItem.objects.create(
+            order=order,
+            item=product,
+            item_name=product.name,
+            unit_price=product.price,
+            quantity=quantity,
+        )
+
+    if plans:
+        profile = Profile.objects.get(user=request.user)
+        now = timezone.now()
+        starts_at = max(profile.membership_until or now, now)
+        profile.membership_plan = plans[0]
+        profile.membership_until = starts_at + timedelta(days=30)
+        profile.save(update_fields=["membership_plan", "membership_until"])
+
+    request.session["cart"] = {}
+    return redirect("order_complete", order_id=order.id)
+
+
+@login_required
+def order_complete(request, order_id):
+    order = get_object_or_404(Order, pk=order_id, user=request.user)
+    return render(request, "shop/order_complete.html", {"order": order})

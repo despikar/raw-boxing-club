@@ -1,0 +1,23 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Order Complete | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <p class="eyebrow">ORDER RECEIVED</p>
+    <h1>Thanks for your order.</h1>
+    <p class="dashboard-intro">Order #{{ order.id }} · {{ order.created_at|date:"d M Y, H:i" }}</p>
+
+    <section class="bag-summary">
+        {% for line in order.items.all %}
+            <p><strong>{{ line.item_name }}</strong> × {{ line.quantity }} — €{{ line.unit_price|floatformat:2 }}</p>
+            {% if line.item and line.item.item_type == "membership" %}
+                <p>Your membership is active for 30 days.</p>
+            {% endif %}
+        {% endfor %}
+        <h2>Total: €{{ order.total|floatformat:2 }}</h2>
+    </section>
+
+    <a class="cart-action" href="{% url 'dashboard' %}">Go to my dashboard</a>
+</main>
+{% endblock %}

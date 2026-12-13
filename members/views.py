@@ -4,6 +4,7 @@ from django.shortcuts import redirect, render
 from django.contrib.auth.decorators import login_required
 from django.utils import timezone
 from training.models import ClassBooking
+from shop.models import Order
 
 from club.models import Profile
 from .forms import RegisterForm, AccountUpdateForm, PhoneUpdateForm
@@ -44,11 +45,26 @@ def dashboard(request):
         .select_related("session")
         .order_by("session__starts_at")
     )
-    
+
+    has_active_membership = bool(
+        profile.membership_plan
+        and profile.membership_until
+        and profile.membership_until > timezone.now()
+    )
+    orders = (
+        Order.objects
+        .filter(user=request.user)
+        .prefetch_related("items")
+        .order_by("-created_at")[:5]
+    )
     return render(request, "members/dashboard.html", {
         "profile": profile,
         "upcoming_bookings": upcoming_bookings,
+        "has_active_membership": has_active_membership,
+        "orders": orders,
     })
+
+
 
 @login_required
 def edit_profile(request):

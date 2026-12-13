@@ -1,0 +1,67 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Your Bag | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <p class="eyebrow">YOUR BAG</p>
+    <h1>Review your items</h1>
+
+    {% if cart_items %}
+        <div class="bag-layout">
+            <section class="bag-items">
+                {% for entry in cart_items %}
+                    <article class="bag-item">
+                        {% if entry.product.image %}
+                            <img class="bag-image"
+                                 src="{{ entry.product.image.url }}"
+                                 alt="{{ entry.product.name }}">
+                        {% endif %}
+
+                        <div class="bag-item-details">
+                            <p class="eyebrow">{{ entry.product.category }}</p>
+                            <h2>{{ entry.product.name }}</h2>
+                            <p>Quantity: {{ entry.quantity }}</p>
+                        </div>
+
+                        <strong class="bag-price">€{{ entry.line_total|floatformat:2 }}</strong>
+
+                        <form method="post" action="{% url 'remove_from_cart' entry.product.id %}">
+                            {% csrf_token %}
+                            <button class="bag-remove" type="submit">Remove</button>
+                        </form>
+                    </article>
+                {% endfor %}
+            </section>
+
+            <aside class="bag-summary">
+                <p class="eyebrow">ORDER SUMMARY</p>
+                <h2>Total</h2>
+                <p class="bag-total">€{{ total|floatformat:2 }}</p>
+                <p class="text-secondary">Simulated checkout. No real payment is collected.</p>
+                {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'checkout' %}">
+                        {% csrf_token %}
+                        <button class="cart-action" type="submit">Place simulated order</button>
+                    </form>
+                {% else %}
+                    <p>Log in to continue to checkout.</p>
+                    <a class="cart-action" href="{% url 'login' %}?next={% url 'cart' %}">
+                        Log in to checkout
+                    </a>
+                {% endif %}
+                <a class="cart-action" href="{% url 'catalog' %}">
+                    Continue browsing
+                </a>
+            </aside>
+        </div>
+    {% else %}
+        <div class="bag-empty">
+            <h2>Your bag is empty.</h2>
+            <a class="dashboard-schedule-button" href="{% url 'catalog' %}">
+                Browse memberships and gear
+            </a>
+        </div>
+    {% endif %}
+</main>
+{% endblock %}
