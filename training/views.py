@@ -17,6 +17,7 @@ def schedule(request):
     )
 
     booked_ids = set()
+    has_active_membership = False  # Visitors need a membership before booking
     if request.user.is_authenticated:
         booked_ids = set(
             ClassBooking.objects
