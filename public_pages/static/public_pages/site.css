@@ -200,3 +200,38 @@ a:focus-visible {
     object-position: center 35%;
     background: var(--charcoal);
 }
+
+.nav-logout {
+    margin: 0;
+}
+
+.nav-button {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+}
+
+.nav-user {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links .nav-link,
+.nav-logout {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links .nav-link {
+    line-height: 1;
+}
+
+.nav-logout {
+    margin: 0;
+}

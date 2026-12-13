@@ -1,0 +1,41 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Log In | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <p class="eyebrow">MEMBER ACCESS</p>
+    <h1 class="display-3 fw-bold">Welcome back.</h1>
+
+    <form method="post" class="p-4 bg-dark border border-secondary col-lg-6">
+        {% csrf_token %}
+
+        {% for error in form.non_field_errors %}
+            <p class="text-danger">{{ error }}</p>
+        {% endfor %}
+
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label" for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+                {{ field }}
+
+                {% for error in field.errors %}
+                    <p class="text-danger small mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button class="btn-red" type="submit">Log in</button>
+    </form>
+
+    <p class="mt-4">
+        New to RAW? <a href="{% url 'register' %}">Create an account</a>
+    </p>
+</section>
+{% endblock %}

@@ -1,5 +1,6 @@
 from django.db import models
 from django.core.validators import MinValueValidator
+from django.conf import settings
 
 
 # Stores enquiries sent through the public contact form.
@@ -73,3 +74,26 @@ class CatalogItem(models.Model):
 
     def __str__(self):
         return self.name
+
+class Profile(models.Model):
+    class Role(models.TextChoices):
+        VISITOR = "visitor", "Visitor"
+        MEMBER = "member", "Member"
+        POWER_USER = "power_user", "Power user"
+        OWNER = "owner", "Business owner"
+        SUPER_ADMIN = "super_admin", "Super power user"
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="profile",
+    )
+    role = models.CharField(
+        max_length=16,
+        choices=Role.choices,
+        default=Role.MEMBER,
+    )
+    phone = models.CharField(max_length=30, blank=True)
+
+    def __str__(self):
+        return f"{self.user.username} ({self.get_role_display()})"

@@ -22,6 +22,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path("", include("public_pages.urls")),
     path("", include("shop.urls")),
+    path("", include("members.urls")),
 ]
 
 # Serve uploaded images locally during development
