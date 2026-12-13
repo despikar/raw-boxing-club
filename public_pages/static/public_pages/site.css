@@ -631,3 +631,54 @@ a.dashboard-schedule-button:hover {
     color: #bbb;
     margin: 0;
 }
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.hero-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 65%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    z-index: 0;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        #090a0b 0%,
+        rgba(9, 10, 11, 0.96) 34%,
+        rgba(9, 10, 11, 0.55) 62%,
+        rgba(9, 10, 11, 0.08) 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-content,
+.hero-caption {
+    z-index: 2;
+}
+
+@media (max-width: 700px) {
+    .hero-image {
+        width: 100%;
+        opacity: 0.55;
+    }
+
+    .hero::after {
+        background: linear-gradient(
+            90deg,
+            rgba(9, 10, 11, 0.9),
+            rgba(9, 10, 11, 0.5)
+        );
+    }
+}

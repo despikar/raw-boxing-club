@@ -64,6 +64,18 @@
     let ordersChart;
     let registrationsChart;
 
+    function fillList(id, items, emptyMessage, formatItem) {
+        const list = document.getElementById(id);
+        list.replaceChildren();
+
+        const rows = items.length ? items : [null];
+        rows.forEach(item => {
+            const row = document.createElement("li");
+            row.textContent = item ? formatItem(item) : emptyMessage;
+            list.appendChild(row);
+        });
+}
+
     async function loadAnalytics() {
         const params = new URLSearchParams(new FormData(filterForm));
         const response = await fetch("{% url 'analytics_data' %}?" + params);
@@ -103,13 +115,19 @@
             options: { responsive: true }
         });
 
-        document.getElementById("best-sellers").innerHTML =
-            data.best_sellers.map(row => `<li>${row.item_name} — ${row.units_sold} sold</li>`).join("")
-            || "<li>No sales in this date range.</li>";
+        fillList(
+            "best-sellers",
+            data.best_sellers,
+            "No sales in this date range.",
+            item => `${item.item_name} — ${item.units_sold} sold`
+        );
 
-        document.getElementById("unsold-items").innerHTML =
-            data.unsold_items.map(row => `<li>${row.name}</li>`).join("")
-            || "<li>All active items have sales.</li>";
+        fillList(
+            "unsold-items",
+            data.unsold_items,
+            "All active items have sales.",
+            item => item.name
+        );
 
         errorMessage.hidden = true;
     }

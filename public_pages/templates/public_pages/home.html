@@ -1,4 +1,5 @@
 {% extends "public_pages/base.html" %}
+{% load static %}
 
 {% block title %}RAW BOXING CLUB | Train with purpose{% endblock %}
 
@@ -17,7 +18,11 @@
         </p>
         <a class="btn-red" href="/catalog/">Explore memberships and gear</a>
     </div>
-
+    <img
+        class="hero-image"
+        src="{% static 'public_pages/woman-boxer.png' %}"
+        alt="Woman boxer training in a gym">
+        
     <p class="hero-caption">TRAIN HARD · STAY HUMBLE</p>
 </section>
 {% endblock %}

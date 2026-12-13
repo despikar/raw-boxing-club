@@ -1,0 +1,12 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Page Not Found | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <p class="eyebrow">404 · WRONG CORNER</p>
+    <h1>Page not found</h1>
+    <p class="dashboard-intro">This page isn’t here. Head back to the home page.</p>
+    <a class="cart-action" href="{% url 'home' %}">Back to home</a>
+</main>
+{% endblock %}

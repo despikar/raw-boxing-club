@@ -22,3 +22,10 @@ def contact(request):
         return redirect("contact")
 
     return render(request, "public_pages/contact.html", {"form": form})
+
+def custom_404(request, exception):
+    return render(request, "public_pages/404.html", status=404)
+
+
+def custom_500(request):
+    return render(request, "public_pages/500.html", status=500)

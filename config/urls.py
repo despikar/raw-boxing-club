@@ -27,6 +27,9 @@ urlpatterns = [
     path("backoffice/", include("backoffice.urls")),
 ]
 
+handler404 = "public_pages.views.custom_404"
+handler500 = "public_pages.views.custom_500"
+
 # Serve uploaded images locally during development
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

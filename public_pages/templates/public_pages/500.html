@@ -1,0 +1,12 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Something Went Wrong | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <p class="eyebrow">500 · TIME OUT</p>
+    <h1>Something went wrong</h1>
+    <p class="dashboard-intro">Please try again in a moment.</p>
+    <a class="cart-action" href="{% url 'home' %}">Back to home</a>
+</main>
+{% endblock %}
