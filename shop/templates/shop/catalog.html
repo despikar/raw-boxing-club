@@ -1,0 +1,41 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Memberships &amp; Gear | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <p class="eyebrow">THE CLUB SHOP</p>
+    <h1 class="display-3 fw-bold">Memberships &amp; gear</h1>
+    <p class="lead text-secondary">
+        Choose a membership, then book classes through the schedule.
+        Browse gear for your training.
+    </p>
+
+    <div class="row g-4 mt-3">
+        {% for item in items %}
+            <div class="col-12 col-sm-6 col-lg-4">
+                <article class="h-100 bg-dark text-light border border-secondary">
+                    {% if item.image %}
+                        <img
+                            class="img-fluid w-100"
+                            src="{{ item.image.url }}"
+                            alt="{{ item.name }}"
+                        >
+                    {% endif %}
+
+                    <div class="p-3">
+                        <p class="eyebrow">{{ item.category }}</p>
+                        <h2 class="h4">{{ item.name }}</h2>
+                        <p class="text-secondary">{{ item.description }}</p>
+                        <p class="fs-5 fw-bold">€{{ item.price|floatformat:2 }}</p>
+                    </div>
+                </article>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <p class="text-secondary">The shop is being prepared. Check back soon.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
