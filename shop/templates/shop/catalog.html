@@ -93,6 +93,34 @@
                                 {% if item.item_type == "membership" %}Choose membership{% else %}Add to bag{% endif %}
                             </button>
                         </form>
+                        <div class="rating-block">
+                            <p class="rating-summary">
+                                {% if item.rating_count %}
+                                    ★ {{ item.avg_rating|floatformat:1 }} · {{ item.rating_count }} ratings
+                                {% else %}
+                                    No ratings yet
+                                {% endif %}
+                            </p>
+
+                            {% if user.is_authenticated %}
+                                <form class="rating-form" method="post" action="{% url 'rate_item' item.id %}">
+                                    {% csrf_token %}
+                                    <label for="score-{{ item.id }}">Your rating</label>
+                                    <select id="score-{{ item.id }}" name="score" required>
+                                        <option value="">Choose stars</option>
+                                        <option value="5">5 stars</option>
+                                        <option value="4">4 stars</option>
+                                        <option value="3">3 stars</option>
+                                        <option value="2">2 stars</option>
+                                        <option value="1">1 star</option>
+                                    </select>
+                                    <button class="btn-red" type="submit">Submit rating</button>
+                                    <p class="rating-message" aria-live="polite"></p>
+                                </form>
+                            {% else %}
+                                <a class="nav-link" href="{% url 'login' %}">Log in to rate</a>
+                            {% endif %}
+                        </div>
                     </div>
                 </article>
             </div>
@@ -135,6 +163,33 @@
                 cartToast.hidden = false;
             } finally {
                 button.disabled = false;
+            }
+        });
+    });
+</script>
+
+<script>
+    document.querySelectorAll(".rating-form").forEach((form) => {
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const message = form.querySelector(".rating-message");
+            const summary = form.closest(".rating-block").querySelector(".rating-summary");
+
+            try {
+                const response = await fetch(form.action, {
+                    method: "POST",
+                    body: new FormData(form),
+                    headers: { "X-Requested-With": "XMLHttpRequest" }
+                });
+                const data = await response.json();
+
+                if (!response.ok) throw new Error(data.error || "Rating failed.");
+
+                summary.textContent = `★ ${data.average.toFixed(1)} · ${data.count} ratings`;
+                message.textContent = "Thanks for your rating.";
+            } catch (error) {
+                message.textContent = error.message;
             }
         });
     });

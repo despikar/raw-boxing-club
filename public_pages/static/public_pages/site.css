@@ -570,3 +570,64 @@ a.dashboard-schedule-button:hover {
 .analytics-error {
     color: #ff5964;
 }
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid #444;
+    color: #fff;
+    font-size: 1.5rem;
+    padding: 0.4rem 0.7rem;
+    cursor: pointer;
+}
+
+@media (max-width: 760px) {
+    .site-nav {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .nav-links {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 1rem;
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+
+    .nav-links .nav-link,
+    .nav-links .btn-red,
+    .nav-links .nav-logout {
+        width: 100%;
+        text-align: left;
+    }
+}
+
+.rating-block {
+    border-top: 1px solid #383838;
+    margin-top: 1rem;
+    padding-top: 1rem;
+}
+
+.rating-form {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.rating-form select {
+    max-width: 180px;
+    padding: 0.45rem;
+}
+
+.rating-message {
+    color: #bbb;
+    margin: 0;
+}

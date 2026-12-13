@@ -6,7 +6,7 @@ from django.utils import timezone
 from training.models import ClassBooking
 from shop.models import Order
 
-from club.models import Profile
+from club.models import Profile, Rating, CatalogItem
 from .forms import RegisterForm, AccountUpdateForm, PhoneUpdateForm
 
 
@@ -28,6 +28,8 @@ def register(request):
         messages.success(request, "Your member account is ready.")
         return redirect("home")
 
+
+    
     return render(request, "members/register.html", {"form": form})
 
 @login_required
@@ -57,11 +59,27 @@ def dashboard(request):
         .prefetch_related("items")
         .order_by("-created_at")[:5]
     )
+    liked_categories = Rating.objects.filter(
+        user=request.user,
+        score__gte=4,
+    ).values_list("item__category_id", flat=True)
+
+    rated_items = Rating.objects.filter(
+        user=request.user,
+    ).values_list("item_id", flat=True)
+
+    recommendations = (
+        CatalogItem.objects
+        .filter(is_active=True, category_id__in=liked_categories)
+        .exclude(id__in=rated_items)
+        .distinct()[:4]
+    )
     return render(request, "members/dashboard.html", {
         "profile": profile,
         "upcoming_bookings": upcoming_bookings,
         "has_active_membership": has_active_membership,
         "orders": orders,
+        "recommendations": recommendations,
     })
 
 

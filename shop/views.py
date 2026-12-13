@@ -1,9 +1,9 @@
 from decimal import Decimal, InvalidOperation
 from django.contrib import messages
-from django.db.models import Q
+from django.db.models import Q, Avg, Count
 from django.shortcuts import get_object_or_404, render, redirect
 from datetime import timedelta
-from club.models import CatalogItem, Category, Profile
+from club.models import CatalogItem, Category, Profile, Rating
 from django.utils import timezone
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
@@ -14,7 +14,10 @@ def catalog(request):
     items = CatalogItem.objects.filter(is_active=True).select_related(
         "category",
         "category__parent",
-    )
+    ).annotate(
+        avg_rating=Avg("ratings__score"), 
+        rating_count=Count("ratings"),
+        )
 
     # Read and trim public filter values
     term = request.GET.get("q", "").strip()[:100]
@@ -190,3 +193,33 @@ def checkout(request):
 def order_complete(request, order_id):
     order = get_object_or_404(Order, pk=order_id, user=request.user)
     return render(request, "shop/order_complete.html", {"order": order})
+
+@login_required
+def rate_item(request, item_id):
+    if request.method != "POST":
+        return JsonResponse({"error": "POST required."}, status=405)
+
+    item = get_object_or_404(CatalogItem, pk=item_id, is_active=True)
+
+    try:
+        score = int(request.POST.get("score", ""))
+    except ValueError:
+        return JsonResponse({"error": "Choose a rating from 1 to 5."}, status=400)
+
+    if score < 1 or score > 5:
+        return JsonResponse({"error": "Choose a rating from 1 to 5."}, status=400)
+
+    Rating.objects.update_or_create(
+        item=item,
+        user=request.user,
+        defaults={"score": score},
+    )
+
+    result = item.ratings.aggregate(
+        average=Avg("score"),
+        count=Count("id"),
+    )
+    return JsonResponse({
+        "average": round(float(result["average"] or 0), 1),
+        "count": result["count"],
+    })

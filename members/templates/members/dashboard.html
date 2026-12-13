@@ -65,5 +65,21 @@
             <p>You haven’t placed an order yet.</p>
         {% endfor %}
     </section>
+
+    <section class="dashboard-card dashboard-orders">
+        <p class="eyebrow">FOR YOU</p>
+        <h2>Recommended from your ratings</h2>
+
+        {% for item in recommendations %}
+            <div class="booking-row">
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.category }} · €{{ item.price|floatformat:2 }}</p>
+            </div>
+        {% empty %}
+            <p>Rate items in the catalogue to get recommendations here.</p>
+        {% endfor %}
+
+        <a class="cart-action" href="{% url 'catalog' %}">Browse the catalogue</a>
+    </section>
 </main>
 {% endblock %}
