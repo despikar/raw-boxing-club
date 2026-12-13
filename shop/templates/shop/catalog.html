@@ -7,20 +7,79 @@
     <p class="eyebrow">THE CLUB SHOP</p>
     <h1 class="display-3 fw-bold">Memberships &amp; gear</h1>
     <p class="lead text-secondary">
-        Choose a membership, then book classes through the schedule.
-        Browse gear for your training.
+        Search by name, colour, or size. Narrow results by category and price.
     </p>
 
-    <div class="row g-4 mt-3">
+    <!-- GET keeps the selected filters visible in the page URL -->
+    <form method="get" class="row g-3 p-4 my-4 bg-dark border border-secondary">
+        <div class="col-12 col-md-4">
+            <label class="form-label" for="q">Search by name</label>
+            <input class="form-control" id="q" name="q"
+                   value="{{ filters.q }}" placeholder="e.g. gloves">
+        </div>
+
+        <div class="col-6 col-md-2">
+            <label class="form-label" for="type">Type</label>
+            <select class="form-select" id="type" name="type">
+                <option value="">All</option>
+                <option value="membership" {% if filters.type == "membership" %}selected{% endif %}>Membership</option>
+                <option value="gear" {% if filters.type == "gear" %}selected{% endif %}>Gear</option>
+            </select>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="category">Category</label>
+            <select class="form-select" id="category" name="category">
+                <option value="">All categories</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}" {% if filters.category == category.id %}selected{% endif %}>
+                        {{ category }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="color">Colour</label>
+            <input class="form-control" id="color" name="color"
+                   value="{{ filters.color }}" placeholder="e.g. black">
+        </div>
+
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="size">Size</label>
+            <input class="form-control" id="size" name="size"
+                   value="{{ filters.size }}" placeholder="e.g. M">
+        </div>
+
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="min_price">Minimum price (€)</label>
+            <input class="form-control" id="min_price" name="min_price"
+                   type="number" min="0" step="0.01" value="{{ filters.min_price }}">
+        </div>
+
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="max_price">Maximum price (€)</label>
+            <input class="form-control" id="max_price" name="max_price"
+                   type="number" min="0" step="0.01" value="{{ filters.max_price }}">
+        </div>
+
+        <div class="col-12 col-md-3 d-flex align-items-end gap-2">
+            <button class="btn-red" type="submit">Apply filters</button>
+            <a href="/catalog/">Clear</a>
+        </div>
+    </form>
+
+    <h2 class="h4 mb-4">{{ items|length }} result{{ items|length|pluralize }}</h2>
+
+    <div class="row g-4">
         {% for item in items %}
             <div class="col-12 col-sm-6 col-lg-4">
                 <article class="h-100 bg-dark text-light border border-secondary">
                     {% if item.image %}
-                        <img
-                            class="img-fluid w-100"
-                            src="{{ item.image.url }}"
-                            alt="{{ item.name }}"
-                        >
+                        <img class="catalog-image"
+                             src="{{ item.image.url }}"
+                             alt="{{ item.name }}"
+                             loading="lazy">
                     {% endif %}
 
                     <div class="p-3">
@@ -33,7 +92,7 @@
             </div>
         {% empty %}
             <div class="col-12">
-                <p class="text-secondary">The shop is being prepared. Check back soon.</p>
+                <p class="text-secondary">No items match those filters.</p>
             </div>
         {% endfor %}
     </div>
