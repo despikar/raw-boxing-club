@@ -9,7 +9,7 @@
     <p class="dashboard-intro">Your RAW Boxing Club account at a glance.</p>
 
     <div class="dashboard-grid">
-        <section class="dashboard-card">
+        <section class="dashboard-card account-card">
             <p class="eyebrow">ACCOUNT DETAILS</p>
             <h2>{{ request.user.get_full_name|default:request.user.username }}</h2>
             <p>{{ request.user.email }}</p>
@@ -18,10 +18,28 @@
             <a class="btn-red" href="{% url 'edit_profile' %}">Edit profile</a>
         </section>
 
-        <section class="dashboard-card">
-            <p class="eyebrow">MEMBER TOOLS</p>
-            <h2>Coming next</h2>
-            <p>class bookings and recent account activity</p>
+
+        <section class="dashboard-card dashboard-bookings">
+            <p class="eyebrow">UPCOMING CLASSES</p>
+            <h2>Your booked sessions</h2>
+
+            {% for booking in upcoming_bookings %}
+                <div class="booking-row">
+                    <h3>{{ booking.session.name }}</h3>
+                    <p>
+                        {{ booking.session.starts_at|date:"D, d M · H:i" }}
+                        · {{ booking.session.coach }}
+                    </p>
+                    <form method="post" action="{% url 'cancel_booking' booking.id %}">
+                        {% csrf_token %}
+                        <button class="booking-cancel" type="submit">Cancel booking</button>
+                    </form>
+                </div>
+            {% empty %}
+                <p>You don’t have any upcoming booked sessions.</p>
+            {% endfor %}
+
+            <a href="{% url 'schedule' %}" style="display: inline-block; background: #e52d3a; color: white; padding: 12px 20px; font-weight: bold; text-decoration: none;">Browse the schedule</a>
         </section>
     </div>
 </main>

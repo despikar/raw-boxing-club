@@ -23,6 +23,7 @@ urlpatterns = [
     path("", include("public_pages.urls")),
     path("", include("shop.urls")),
     path("", include("members.urls")),
+    path("", include("training.urls")),
 ]
 
 # Serve uploaded images locally during development

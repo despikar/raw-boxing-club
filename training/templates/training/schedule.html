@@ -1,0 +1,42 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Schedule | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <p class="eyebrow">TRAIN WITH PURPOSE</p>
+    <h1>Class schedule</h1>
+    <p class="dashboard-intro">Find a session and plan your next round.</p>
+
+    {% if sessions %}
+        <div class="schedule-grid">
+            {% for session in sessions %}
+                <article class="schedule-card">
+                    <p class="eyebrow">{{ session.starts_at|date:"D, d M · H:i" }}</p>
+                    <h2>{{ session.name }}</h2>
+                    <p>{{ session.description }}</p>
+                    <p>Coach: {{ session.coach }}</p>
+                    <p>{{ session.booked_count }} / {{ session.capacity }} spots filled</p>
+                    <p>{{ session.duration_minutes }} minutes</p>
+                    {% if session.id in booked_ids %}
+                        <p>You’re booked for this session.</p>
+                    {% elif session.booked_count >= session.capacity %}
+                        <p>This session is full.</p>
+                    {% elif user.is_authenticated %}
+                        <form method="post" action="{% url 'book_session' session.id %}">
+                            {% csrf_token %}
+                            <button class="btn-red" type="submit">Book this class</button>
+                        </form>
+                    {% else %}
+                        <a class="btn-red" href="{% url 'login' %}?next={{ request.path }}">
+                            Log in to book
+                        </a>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="schedule-empty">No upcoming sessions are listed yet.</p>
+    {% endif %}
+</main>
+{% endblock %}

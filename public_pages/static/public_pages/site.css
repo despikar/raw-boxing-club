@@ -247,9 +247,23 @@ a:focus-visible {
 
 .dashboard-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: minmax(240px, 0.65fr) minmax(0, 1.35fr);
+    align-items: stretch;
     gap: 1rem;
     margin-top: 2rem;
+}
+
+.account-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+
+@media (max-width: 700px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .dashboard-card {
@@ -284,4 +298,63 @@ a:focus-visible {
 
 .member-form .btn-red {
     margin-top: 0.5rem;
+}
+
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.schedule-card {
+    background: #141617;
+    border: 1px solid #383838;
+    padding: 1.5rem;
+}
+
+.schedule-card h2 {
+    font-size: 1.4rem;
+}
+
+.schedule-card p:not(.eyebrow),
+.schedule-empty {
+    color: #bbb;
+}
+.dashboard-bookings {
+    margin-top: 0;
+}
+
+
+.dashboard-schedule-button {
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+
+.booking-row {
+    border-bottom: 1px solid #383838;
+    padding: 1rem 0;
+}
+
+.booking-row h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+}
+
+.booking-row p {
+    color: #bbb;
+}
+a.dashboard-schedule-button {
+    display: inline-block;
+    background: #e52d3a;
+    color: #fff;
+    padding: 0.8rem 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+a.dashboard-schedule-button:hover {
+    background: #c91f2c;
+    color: #fff;
 }

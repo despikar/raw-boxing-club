@@ -2,6 +2,8 @@ from django.contrib import messages
 from django.contrib.auth import login
 from django.shortcuts import redirect, render
 from django.contrib.auth.decorators import login_required
+from django.utils import timezone
+from training.models import ClassBooking
 
 from club.models import Profile
 from .forms import RegisterForm, AccountUpdateForm, PhoneUpdateForm
@@ -32,8 +34,20 @@ def dashboard(request):
     # A profile is created during registration.
     profile = request.user.profile
 
+    upcoming_bookings = (
+        ClassBooking.objects
+        .filter(
+            member=request.user,
+            session__is_active=True,
+            session__starts_at__gte=timezone.now(),
+        )
+        .select_related("session")
+        .order_by("session__starts_at")
+    )
+    
     return render(request, "members/dashboard.html", {
         "profile": profile,
+        "upcoming_bookings": upcoming_bookings,
     })
 
 @login_required
