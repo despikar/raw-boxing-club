@@ -1,0 +1,46 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Backoffice | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <p class="eyebrow">STAFF ACCESS</p>
+    <h1>Control room</h1>
+    <p class="dashboard-intro">
+        Manage the day-to-day operations of RAW Boxing Club.
+    </p>
+
+    <div class="dashboard-grid">
+        <section class="dashboard-card">
+            <p class="eyebrow">CATALOGUE</p>
+            <h2>Items and categories</h2>
+            <p>Manage memberships, gear and catalogue categories.</p>
+            <a class="cart-action" href="{% url 'backoffice_catalogue' %}">Manage catalogue</a>
+        </section>
+
+        <section class="dashboard-card">
+            <p class="eyebrow">MEMBERS</p>
+            <h2>People and access</h2>
+            <p>Review member accounts and staff roles.</p>
+            <a class="cart-action" href="{% url 'backoffice_staff' %}">Manage users</a>
+        </section>
+
+        <section class="dashboard-card">
+            <p class="eyebrow">TRAINING</p>
+            <h2>Classes and schedules</h2>
+            <p>Manage coaches, sessions and class bookings.</p>
+            <div class="admin-item-actions">
+                <a class="cart-action" href="{% url 'backoffice_sessions' %}">Manage schedule</a>
+                <a class="cart-action" href="{% url 'backoffice_bookings' %}">Manage bookings</a>
+            </div>
+        </section>
+
+        <section class="dashboard-card">
+            <p class="eyebrow">PERFORMANCE</p>
+            <h2>Business overview</h2>
+            <p>Review orders, popular items and member activity.</p>
+            <a class="cart-action" href="{% url 'backoffice_analytics' %}">View analytics</a>
+        </section>
+    </div>
+</main>
+{% endblock %}

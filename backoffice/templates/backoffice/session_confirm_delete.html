@@ -1,0 +1,17 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Delete Session | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <p class="eyebrow">BACKOFFICE</p>
+    <h1>Delete {{ session.name }}?</h1>
+    <p>Sessions with bookings can’t be deleted.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button class="booking-cancel" type="submit">Yes, delete session</button>
+        <a class="nav-link" href="{% url 'backoffice_sessions' %}">Cancel</a>
+    </form>
+</main>
+{% endblock %}

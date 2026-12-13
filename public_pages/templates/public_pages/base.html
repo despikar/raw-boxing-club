@@ -51,6 +51,15 @@
     {% endif %}
 
     <main id="main">
+        {% if request.path != "/" %}
+        <div class="container back-control">
+            <a class="back-button"
+            href="{% url 'home' %}"
+            onclick="if (document.referrer.startsWith(window.location.origin)) { history.back(); return false; }">
+                ← Go back
+            </a>
+        </div>
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
 

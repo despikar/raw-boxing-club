@@ -1,0 +1,35 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Manage Training | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <p class="eyebrow">BACKOFFICE</p>
+    <div class="backoffice-heading">
+        <h1>Training sessions</h1>
+        <a class="cart-action" href="{% url 'session_create' %}">Add session</a>
+    </div>
+
+    <div class="admin-list">
+        {% for session in sessions %}
+            <article class="admin-item">
+                <div class="admin-item-info">
+                    <p class="eyebrow">{{ session.starts_at|date:"D, d M · H:i" }}</p>
+                    <h2>{{ session.name }}</h2>
+                    <p>{{ session.coach }} · {{ session.booked_count }}/{{ session.capacity }} booked</p>
+                    <p>{% if session.is_active %}Active{% else %}Hidden{% endif %}</p>
+                </div>
+
+                <div class="admin-item-actions">
+                    <a class="booking-cancel" href="{% url 'session_edit' session.id %}">Edit</a>
+                    {% if user.profile.role == "super_admin" %}
+                        <a class="booking-cancel" href="{% url 'session_delete' session.id %}">Delete</a>
+                    {% endif %}
+                </div>
+            </article>
+        {% empty %}
+            <p>No training sessions yet.</p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

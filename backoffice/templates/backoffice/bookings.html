@@ -1,0 +1,31 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Manage Bookings | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <p class="eyebrow">BACKOFFICE</p>
+    <h1>Class bookings</h1>
+    <p class="dashboard-intro">Review member reservations and release spots when needed.</p>
+
+    <div class="admin-list">
+        {% for booking in bookings %}
+            <article class="admin-item">
+                <div class="admin-item-info">
+                    <h2>{{ booking.session.name }}</h2>
+                    <p>Member: {{ booking.member.username }}</p>
+                    <p>Session: {{ booking.session.starts_at|date:"D, d M · H:i" }}</p>
+                    <p>Booked: {{ booking.booked_at|date:"d M Y, H:i" }}</p>
+                </div>
+
+                <form method="post" action="{% url 'backoffice_cancel_booking' booking.id %}">
+                    {% csrf_token %}
+                    <button class="booking-cancel" type="submit">Cancel booking</button>
+                </form>
+            </article>
+        {% empty %}
+            <p>No class bookings yet.</p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

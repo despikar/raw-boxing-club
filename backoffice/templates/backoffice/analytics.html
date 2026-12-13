@@ -1,0 +1,124 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Analytics | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <p class="eyebrow">SUPER ADMIN</p>
+    <h1>Business analytics</h1>
+
+    <form id="analytics-filter" class="analytics-filter">
+        <label>From <input type="date" name="start" value="{{ request.GET.start }}"></label>
+        <label>To <input type="date" name="end" value="{{ request.GET.end }}"></label>
+        <label>
+            Category
+            <select name="category">
+                <option value="">All categories</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button class="cart-action" type="submit">Apply filters</button>
+    </form>
+
+    <p id="analytics-error" class="analytics-error" hidden>Could not load analytics.</p>
+
+    <div class="dashboard-grid analytics-grid">
+        <section class="dashboard-card">
+            <p class="eyebrow">ORDERS</p>
+            <h2 id="total-orders">—</h2>
+            <p>Total orders in selected range</p>
+        </section>
+        <section class="dashboard-card">
+            <p class="eyebrow">REVENUE</p>
+            <h2 id="total-revenue">—</h2>
+            <p>Total revenue in selected range</p>
+        </section>
+    </div>
+
+    <div class="dashboard-grid analytics-grid">
+        <section class="dashboard-card">
+            <h2>Orders and revenue by day</h2>
+            <canvas id="orders-chart" aria-label="Orders and revenue chart"></canvas>
+        </section>
+        <section class="dashboard-card">
+            <h2>New registrations</h2>
+            <canvas id="registrations-chart" aria-label="New member registrations chart"></canvas>
+        </section>
+        <section class="dashboard-card">
+            <h2>Top 5 best-selling items</h2>
+            <ol id="best-sellers"></ol>
+        </section>
+        <section class="dashboard-card">
+            <h2>Items with no sales</h2>
+            <ul id="unsold-items"></ul>
+        </section>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const filterForm = document.getElementById("analytics-filter");
+    const errorMessage = document.getElementById("analytics-error");
+    let ordersChart;
+    let registrationsChart;
+
+    async function loadAnalytics() {
+        const params = new URLSearchParams(new FormData(filterForm));
+        const response = await fetch("{% url 'analytics_data' %}?" + params);
+        const data = await response.json();
+
+        document.getElementById("total-orders").textContent = data.total_orders;
+        document.getElementById("total-revenue").textContent =
+            "€" + Number(data.revenue).toFixed(2);
+
+        const labels = data.daily_orders.map(row => row.day);
+        if (ordersChart) ordersChart.destroy();
+        ordersChart = new Chart(document.getElementById("orders-chart"), {
+            type: "line",
+            data: {
+                labels,
+                datasets: [
+                    { label: "Orders", data: data.daily_orders.map(row => row.orders) },
+                    { label: "Revenue (€)", data: data.daily_orders.map(row => Number(row.revenue)), yAxisID: "revenue" }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true },
+                    revenue: { position: "right", beginAtZero: true }
+                }
+            }
+        });
+
+        if (registrationsChart) registrationsChart.destroy();
+        registrationsChart = new Chart(document.getElementById("registrations-chart"), {
+            type: "bar",
+            data: {
+                labels: data.registrations.map(row => row.day),
+                datasets: [{ label: "New users", data: data.registrations.map(row => row.users) }]
+            },
+            options: { responsive: true }
+        });
+
+        document.getElementById("best-sellers").innerHTML =
+            data.best_sellers.map(row => `<li>${row.item_name} — ${row.units_sold} sold</li>`).join("")
+            || "<li>No sales in this date range.</li>";
+
+        document.getElementById("unsold-items").innerHTML =
+            data.unsold_items.map(row => `<li>${row.name}</li>`).join("")
+            || "<li>All active items have sales.</li>";
+
+        errorMessage.hidden = true;
+    }
+
+    filterForm.addEventListener("submit", event => {
+        event.preventDefault();
+        loadAnalytics().catch(() => { errorMessage.hidden = false; });
+    });
+
+    loadAnalytics().catch(() => { errorMessage.hidden = false; });
+</script>
+{% endblock %}

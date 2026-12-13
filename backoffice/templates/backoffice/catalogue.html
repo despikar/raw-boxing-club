@@ -1,0 +1,39 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Manage Catalogue | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <p class="eyebrow">BACKOFFICE</p>
+    <div class="backoffice-heading">
+        <h1>Catalogue</h1>
+        <a class="cart-action" href="{% url 'item_create' %}">Add item</a>
+        <a class="booking-cancel" href="{% url 'backoffice_categories' %}">Manage categories</a>
+    </div>
+
+    <div class="admin-list">
+        {% for item in items %}
+            <article class="admin-item">
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" class="admin-item-image">
+                {% endif %}
+
+                <div class="admin-item-info">
+                    <p class="eyebrow">{{ item.get_item_type_display }} · {{ item.category }}</p>
+                    <h2>{{ item.name }}</h2>
+                    <p>€{{ item.price|floatformat:2 }} · {% if item.is_active %}Active{% else %}Hidden{% endif %}</p>
+                </div>
+
+                <div class="admin-item-actions">
+                    <a class="booking-cancel" href="{% url 'item_edit' item.id %}">Edit</a>
+                    {% if user.profile.role == "super_admin" %}
+                        <a class="booking-cancel" href="{% url 'item_delete' item.id %}">Delete</a>
+                    {% endif %}
+                </div>
+            </article>
+        {% empty %}
+            <p>No catalogue items yet.</p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

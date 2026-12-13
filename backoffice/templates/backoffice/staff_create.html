@@ -1,0 +1,17 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Add User | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <p class="eyebrow">BACKOFFICE</p>
+    <h1>Create a user account</h1>
+
+    <form method="post" class="member-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="cart-action" type="submit">Create account</button>
+        <a class="nav-link" href="{% url 'backoffice_staff' %}">Cancel</a>
+    </form>
+</main>
+{% endblock %}

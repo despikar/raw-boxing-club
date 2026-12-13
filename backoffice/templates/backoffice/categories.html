@@ -1,0 +1,33 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Manage Categories | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <p class="eyebrow">BACKOFFICE</p>
+    <div class="backoffice-heading">
+        <h1>Categories</h1>
+        <a class="cart-action" href="{% url 'category_create' %}">Add category</a>
+    </div>
+
+    <div class="admin-list">
+        {% for category in categories %}
+            <article class="admin-item">
+                <div class="admin-item-info">
+                    <h2>{{ category.name }}</h2>
+                    <p>{{ category.parent.name|default:"Top-level category" }}</p>
+                </div>
+
+                <div class="admin-item-actions">
+                    <a class="booking-cancel" href="{% url 'category_edit' category.id %}">Edit</a>
+                    {% if user.profile.role == "super_admin" %}
+                        <a class="booking-cancel" href="{% url 'category_delete' category.id %}">Delete</a>
+                    {% endif %}
+                </div>
+            </article>
+        {% empty %}
+            <p>No categories yet.</p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

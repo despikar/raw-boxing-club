@@ -478,3 +478,95 @@ a.dashboard-schedule-button:hover {
 .dashboard-orders {
     margin-top: 1rem;
 }
+
+.backoffice-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.admin-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #141617;
+    border: 1px solid #383838;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.admin-item-image {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+}
+
+.admin-item-info {
+    flex: 1;
+}
+
+.admin-item-info h2 {
+    font-size: 1.2rem;
+}
+
+.admin-item-info p:not(.eyebrow) {
+    color: #bbb;
+}
+
+.admin-item-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+@media (max-width: 700px) {
+    .admin-item {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+.back-control {
+    padding-top: 1rem;
+}
+
+.back-button {
+    display: inline-block;
+    color: #eee;
+    border: 1px solid #444;
+    padding: 0.55rem 0.85rem;
+    text-decoration: none;
+}
+
+.back-button:hover {
+    border-color: #e52d3a;
+    color: #fff;
+}
+
+.analytics-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.analytics-filter label {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.analytics-filter input,
+.analytics-filter select {
+    min-height: 42px;
+    padding: 0.5rem;
+}
+
+.analytics-grid .dashboard-card {
+    min-width: 0;
+}
+
+.analytics-error {
+    color: #ff5964;
+}

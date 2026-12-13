@@ -1,0 +1,17 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Delete Item | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <p class="eyebrow">BACKOFFICE</p>
+    <h1>Delete catalogue item?</h1>
+    <p>Are you sure you want to delete “{{ item.name }}”?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button class="booking-cancel" type="submit">Yes, delete item</button>
+        <a class="nav-link" href="{% url 'backoffice_catalogue' %}">Cancel</a>
+    </form>
+</main>
+{% endblock %}

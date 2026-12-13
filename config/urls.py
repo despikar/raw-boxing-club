@@ -24,6 +24,7 @@ urlpatterns = [
     path("", include("shop.urls")),
     path("", include("members.urls")),
     path("", include("training.urls")),
+    path("backoffice/", include("backoffice.urls")),
 ]
 
 # Serve uploaded images locally during development
