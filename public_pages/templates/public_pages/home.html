@@ -1,25 +1,23 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>RAW BOXING CLUB</title>
-</head>
-<body>
-    <header>
-        <p>RAW BOXING CLUB</p>
-    </header>
+{% extends "public_pages/base.html" %}
 
-    <main>
-        <section>
-            <p>INDEPENDENT BOXING CLUB</p>
-            <h1>Boxing. Discipline. Community.</h1>
-            <p>Learn the craft, build confidence, and put in the work.</p>
-        </section>
-    </main>
+{% block title %}RAW BOXING CLUB | Train with purpose{% endblock %}
 
-    <footer>
-        <p>Independent club concept</p>
-    </footer>
-</body>
-</html>
+{% block content %}
+<!-- This section is the home page's unique content; base.html supplies the shared layout. -->
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">Independent boxing club</p>
+        <h1>
+            Boxing.<br>
+            Discipline.<br>
+            <span>Community.</span>
+        </h1>
+        <p class="hero-copy">
+            Learn the craft, build confidence, and put in the work.
+        </p>
+        <a class="btn-red" href="/catalog/">Explore memberships and gear</a>
+    </div>
+
+    <p class="hero-caption">TRAIN HARD · STAY HUMBLE</p>
+</section>
+{% endblock %}

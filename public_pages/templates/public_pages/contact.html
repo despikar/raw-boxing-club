@@ -1,0 +1,44 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Contact | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <p class="eyebrow">GET IN TOUCH</p>
+    <h1 class="display-3 fw-bold">Start a conversation.</h1>
+    <p class="lead text-secondary">
+        Ask us about memberships, training, or finding your first class.
+    </p>
+
+    <div class="row g-5 mt-2">
+        <div class="col-12 col-lg-4">
+            <h2>Not sure where to start?</h2>
+            <p class="text-secondary">
+                Send a message and tell us what you’re looking for.
+            </p>
+        </div>
+
+        <div class="col-12 col-lg-8">
+            <form method="post" class="p-4 bg-dark border border-secondary">
+
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label" for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <p class="text-danger small mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                <button class="btn-red" type="submit">Send message</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
