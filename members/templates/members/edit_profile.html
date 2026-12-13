@@ -1,0 +1,20 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}Edit Profile | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<main class="member-dashboard container py-5">
+    <p class="eyebrow">MEMBER SPACE</p>
+    <h1>Edit your profile</h1>
+    <p class="dashboard-intro">Keep your account details up to date.</p>
+
+    <form method="post" class="member-form">
+        {% csrf_token %}
+        {{ account_form.as_p }}
+        {{ phone_form.as_p }}
+
+        <button class="btn-red" type="submit">Save changes</button>
+        <a class="nav-link" href="{% url 'dashboard' %}">Cancel</a>
+    </form>
+</main>
+{% endblock %}

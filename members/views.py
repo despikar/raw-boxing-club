@@ -1,9 +1,10 @@
 from django.contrib import messages
 from django.contrib.auth import login
 from django.shortcuts import redirect, render
+from django.contrib.auth.decorators import login_required
 
 from club.models import Profile
-from .forms import RegisterForm
+from .forms import RegisterForm, AccountUpdateForm, PhoneUpdateForm
 
 
 def register(request):
@@ -25,3 +26,34 @@ def register(request):
         return redirect("home")
 
     return render(request, "members/register.html", {"form": form})
+
+@login_required
+def dashboard(request):
+    # A profile is created during registration.
+    profile = request.user.profile
+
+    return render(request, "members/dashboard.html", {
+        "profile": profile,
+    })
+
+@login_required
+def edit_profile(request):
+    profile = request.user.profile
+
+    if request.method == "POST":
+        account_form = AccountUpdateForm(request.POST, instance=request.user)
+        phone_form = PhoneUpdateForm(request.POST, instance=profile)
+
+        if account_form.is_valid() and phone_form.is_valid():
+            account_form.save()
+            phone_form.save()
+            messages.success(request, "Your profile has been updated.")
+            return redirect("dashboard")
+    else:
+        account_form = AccountUpdateForm(instance=request.user)
+        phone_form = PhoneUpdateForm(instance=profile)
+
+    return render(request, "members/edit_profile.html", {
+        "account_form": account_form,
+        "phone_form": phone_form,
+    })

@@ -1,0 +1,28 @@
+{% extends "public_pages/base.html" %}
+
+{% block title %}My Dashboard | RAW BOXING CLUB{% endblock %}
+
+{% block content %}
+<main class="member-dashboard container py-5">
+    <p class="eyebrow">MEMBER SPACE</p>
+    <h1>Welcome back, {{ request.user.first_name|default:request.user.username }}.</h1>
+    <p class="dashboard-intro">Your RAW Boxing Club account at a glance.</p>
+
+    <div class="dashboard-grid">
+        <section class="dashboard-card">
+            <p class="eyebrow">ACCOUNT DETAILS</p>
+            <h2>{{ request.user.get_full_name|default:request.user.username }}</h2>
+            <p>{{ request.user.email }}</p>
+            <p>Account type: {{ profile.get_role_display }}</p>
+            <p>Phone: {{ profile.phone|default:"Not provided" }}</p>
+            <a class="btn-red" href="{% url 'edit_profile' %}">Edit profile</a>
+        </section>
+
+        <section class="dashboard-card">
+            <p class="eyebrow">MEMBER TOOLS</p>
+            <h2>Coming next</h2>
+            <p>class bookings and recent account activity</p>
+        </section>
+    </div>
+</main>
+{% endblock %}
