@@ -20,9 +20,9 @@ A Django web application concept for a fictional independent boxing gym. It pres
 
 | Username | Role | Demo password |
 |---|---|---|
-| `admin` | Super power user | Demo123! |
-| `poweruser` | Power user | Demo123! |
-| `owner` | Business owner | Demo123! |
+| `admin` | Super power user | - |
+| `poweruser` | Power user | - |
+| `owner` | Business owner | Ownerdemo123! |
 | `member` | Member | Demo123! |
 | `visitor` | Visitor | Demo123! |
 
